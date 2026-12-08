@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Tahun Baru 2027 · Tap the sky</title>
+<meta name="description" content="Tap the sky over Kuala Lumpur to launch fireworks. Countdown to 2027, Malaysia time.">
+<meta name="theme-color" content="#05050f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05050f; color: #f5f0db;
+    font-family: 'Space Grotesk', system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; }
+  #hud { position: fixed; top: max(48px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; pointer-events: none; }
+  #hud p { margin: 0; }
+  .lab { font-size: 10px; font-weight: 500; letter-spacing: .3em; opacity: .6; text-indent: .3em; }
+  h1 { margin: 2px 0 6px; font: 800 24px/26px 'Bricolage Grotesque', 'Space Grotesk', sans-serif; color: #ffc72b; }
+  #cd { display: inline-flex; gap: 6px; align-items: flex-start; font-size: 16px; font-weight: 500; }
+  #cd div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 2.2ch; font-variant-numeric: tabular-nums; }
+  #cd small { font-size: 8px; letter-spacing: .18em; opacity: .55; text-indent: .18em; }
+  #cd i { font-style: normal; font-weight: 300; opacity: .35; }
+  .cap { margin-top: 10px !important; font-size: 11px; opacity: .5; }
+  #done .lab { color: #ffc72b; opacity: 1; font-weight: 700; font-size: 11px; }
+  #done h1 { color: #f5f0db; }
+  #done .hny { font: 500 16px 'Bricolage Grotesque', sans-serif; margin-top: 4px; }
+  #pill { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; padding: 7px 16px 7px 14px; font-size: 13px; font-weight: 500;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; }
+  #pill b { color: #ffc72b; font-weight: 500; }
+  #hint { position: fixed; left: 0; right: 0; top: 40%; text-align: center; pointer-events: none; transition: opacity .4s; }
+  #hint i { display: block; width: 84px; height: 84px; margin: 0 auto 20px; border: 1.5px dashed rgba(245,240,219,.7); border-radius: 50%;
+    animation: pulse 2.4s ease-in-out infinite; }
+  #hint b { display: block; font: 500 24px 'Bricolage Grotesque', sans-serif; }
+  #hint span { display: block; margin-top: 6px; font-size: 13px; opacity: .55; }
+  .ripple { position: fixed; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1.2px solid rgba(255,255,255,.6); border-radius: 50%;
+    pointer-events: none; animation: ripple .5s ease-out forwards; }
+  #snd { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 40px; height: 40px; padding: 0; cursor: pointer;
+    display: grid; place-items: center; color: #f5f0db; font: 500 18px 'Space Grotesk', sans-serif; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+  #snd.off { opacity: .5; text-decoration: line-through; }
+  [hidden] { display: none !important; }
+  @keyframes pulse { 50% { transform: scale(1.12); opacity: .6; } }
+  @keyframes ripple { to { transform: scale(2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #hint i { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+<header id="hud">
+  <div id="count">
+    <p class="lab">COUNTDOWN TO</p>
+    <h1>2027</h1>
+    <div id="cd" role="timer" aria-label="Countdown to 1 January 2027">
+      <div><span id="d">--</span><small>DAYS</small></div><i>:</i>
+      <div><span id="h">--</span><small>HOURS</small></div><i>:</i>
+      <div><span id="m">--</span><small>MIN</small></div><i>:</i>
+      <div><span id="s">--</span><small>SEC</small></div>
+    </div>
+    <p class="cap">1 January 2027 · 12:00 am MYT (GMT+8)</p>
+  </div>
+  <div id="done" hidden>
+    <p class="lab">SELAMAT TAHUN BARU</p>
+    <h1>2027</h1>
+    <p class="hny">Happy New Year, Malaysia</p>
+    <p class="cap">00:00 MYT · 1 January 2027</p>
+  </div>
+  <div id="pill" hidden><b>✦</b><span><span id="n">0</span> launched</span></div>
+</header>
+<div id="flash" style="position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
+<button id="snd" type="button" aria-label="Sound" aria-pressed="true">♪</button>
+<div id="hint"><i></i><b>Tap the sky</b><span>launch your own fireworks</span></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

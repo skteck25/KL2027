@@ -1,0 +1,8 @@
+{
+  "name": "kl2027-fireworks",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "test": "node test/countdown.test.js" },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
